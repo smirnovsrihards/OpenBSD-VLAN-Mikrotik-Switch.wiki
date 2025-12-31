@@ -84,7 +84,7 @@ block in quick on vlan20 from $lan_2 to $lan_1
 
 #Allow
 pass out quick inet
-pass in on $vlan inet from { 192.168.10.0/24 192.168.20.0/24 } keep state
+pass in on $vlan inet from { $lan_1 lan_2 } keep state
 pass out on $wan inet from { $lan_1 $lan_2 } keep state
 ```
 * Finally check pf.conf and and flush it:
