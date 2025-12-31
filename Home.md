@@ -78,13 +78,13 @@ match out on $wan from { $lan_1 $lan_2 } nat-to ($wan)
 
 #Filters/Block rules
 block all
-#This rules separate to VLANs from each other
+#This rules will separate both VLANs from each other
 block in quick on vlan10 from $lan_1 to $lan_2
 block in quick on vlan20 from $lan_2 to $lan_1
 
 #Allow
 pass out quick inet
-pass in on { vlan10 vlan20 } inet from { 192.168.10.0/24 192.168.20.0/24 } keep state
+pass in on $vlan inet from { 192.168.10.0/24 192.168.20.0/24 } keep state
 pass out on $wan inet from { $lan_1 $lan_2 } keep state
 ```
 * Finally check pf.conf and and flush it:
