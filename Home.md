@@ -73,6 +73,7 @@ lan_1 = "192.168.10.0/24"
 lan_2 = "192.168.20.0/24"
 #Then Options
 ---
+
 #Then NAT
 match out on $wan from { $lan_1 $lan_2 } nat-to ($wan)
 
