@@ -3,7 +3,7 @@
 DON'T BLINDLY FOLLOW THOSE STEPS!
 
 > [!NOTE]
-This guide is assume that your OpenBSD router is 7.8/am64 and the machine which is running it has two ethernet ports, while RouterBoard is running 7.20 RouterOS for mipsbe arch. On OpenBSD already configured unbound.
+This guide is assume that your OpenBSD router is 7.8/am64 and the machine which is running it has two ethernet ports, while RouterBoard is running 7.20 RouterOS for mipsbe arch. On OpenBSD already configured unbound. All commands were run under root.
 * First need to setup packets forwarding, open /etc/sysctl.conf and add next line:
 ```
 # echo "net.inet.ip.forwarding=1" > /etc/sysctl.conf
@@ -14,9 +14,9 @@ This guide is assume that your OpenBSD router is 7.8/am64 and the machine which 
 ```
 # echo "inet 10.0.0.254 255.255.255.0 up" > hostname.em0
 ```
-* For LAN we need to add _up_, just to activate interface itself:
+* For LAN we don't need to add anything, just create hostname.if file:
 ```
-# echo "up" > hostname.em1
+# touch hostname.em1
 ```
 * Now create vlan interfaces, i will create only two:
 ```
@@ -83,9 +83,7 @@ block in quick on vlan10 from $lan_1 to $lan_2
 block in quick on vlan20 from $lan_2 to $lan_1
 
 #Allow
-pass out quick inet
-pass in on $vlan inet from { $lan_1 lan_2 } keep state
-pass out on $wan inet from { $lan_1 $lan_2 } keep state
+pass in on $vlan inet from { $lan_1 $lan_2 } keep state
 ```
 * Finally check pf.conf and and flush it:
 ```
