@@ -71,8 +71,8 @@ wan = "em0"
 vlan = "{ vlan10 vlan20 }"
 lan_1 = "192.168.10.0/24"
 lan_2 = "192.168.20.0/24"
+
 #Then Options
----
 
 #Then NAT
 match out on $wan from { $lan_1 $lan_2 } nat-to ($wan)
@@ -86,7 +86,7 @@ block in quick on vlan20 from $lan_2 to $lan_1
 #Allow
 pass out quick inet
 pass in on $vlan inet from { $lan_1 $lan_2 } keep state
-```
+
 * Finally check pf.conf and and flush it:
 ```
 # pfctl -vnf /etc/pf.conf
