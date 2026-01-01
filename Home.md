@@ -88,7 +88,7 @@ pass out quick inet
 pass in on $vlan inet from { $lan_1 $lan_2 } keep state
 
 * Finally check pf.conf and and flush it:
-```
+
 # pfctl -vnf /etc/pf.conf
 # pfctl -f /etc/pf.conf
 ```
