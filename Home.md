@@ -24,6 +24,7 @@ This guide is assume that your OpenBSD router is 7.8/am64 and the machine which 
  parent em1
  vlan 10
  inet 192.168.10.1 255.255.255.0
+ description "VLAN 10 - Shared Network"
  up
 ```
 ```
@@ -31,6 +32,7 @@ This guide is assume that your OpenBSD router is 7.8/am64 and the machine which 
  parent em1
  vlan 20
  inet 192.168.20.1 255.255.255.0
+ description "VLAN 20 - Administration Network"
  up
 ```
 * After interfaces are ready, we need to setup dhcpd:
