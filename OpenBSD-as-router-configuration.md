@@ -3,7 +3,7 @@
 DON'T BLINDLY FOLLOW THOSE STEPS!
 
 > [!NOTE]
-This guide is assume that your OpenBSD router is 7.8/am64 and the machine which is running it has two ethernet ports, while RouterBoard is running 7.20 RouterOS for mipsbe arch. On OpenBSD already configured unbound. All commands were run under root.
+This guide assumes that your OpenBSD router is running version 7.8 on amd64 and that the machine has two Ethernet ports, while the RouterBoard is running RouterOS 7.20 for the mipsbe architecture. Unbound is already configured on OpenBSD. All commands were run as root.
 * First need to setup packets forwarding, open /etc/sysctl.conf and add next line:
 ```
 # echo "net.inet.ip.forwarding=1" > /etc/sysctl.conf
