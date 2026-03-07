@@ -1,3 +1,12 @@
+* First create backup (if needed)
+```
+/system backup save name=router_backup_date
+/file print
+```
+* Will ask for admin password to unencrypt backup:
+```
+/system backup load name=test
+```
 
 * Create Bridge:
 ```
